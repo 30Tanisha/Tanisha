@@ -1,0 +1,109 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Github, Linkedin, Mail } from "lucide-react";
+
+export default function Portfolio() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-950 to-slate-900 text-slate-100 font-sans">
+      
+      <header className="flex justify-between items-center px-8 py-4 border-b border-slate-800 sticky top-0 bg-slate-950/70 backdrop-blur z-50">
+        <h1 className="font-bold text-xl">Tanisha Sharma</h1>
+        <nav className="space-x-6 text-slate-300">
+          <a href="#about" className="hover:text-emerald-400">About</a>
+          <a href="#skills" className="hover:text-emerald-400">Skills</a>
+          <a href="#projects" className="hover:text-emerald-400">Projects</a>
+          <a href="#contact" className="hover:text-emerald-400">Contact</a>
+        </nav>
+      </header>
+
+      
+      <section className="grid md:grid-cols-2 gap-8 px-8 py-16 items-center max-w-6xl mx-auto">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+          <h2 className="text-4xl font-bold leading-tight">Hi, I'm <span className="text-emerald-400">Tanisha Sharma</span></h2>
+          <p className="mt-4 text-slate-400">BCA Student at Kurukshetra University. Passionate about web development, UI design, and exploring AI technologies.</p>
+          <div className="flex gap-4 mt-6">
+            <Button asChild>
+              <a href="#contact">Hire Me</a>
+            </Button>
+            <Button variant="outline" asChild>
+              <a href="#projects">View Projects</a>
+            </Button>
+          </div>
+          <div className="flex gap-4 mt-6 text-slate-400">
+            <a href="https://github.com/30Tanisha" target="_blank" rel="noreferrer"><Github /></a>
+            <a href="https://www.linkedin.com/in/tanisha-sharma-03752a300/" target="_blank" rel="noreferrer"><Linkedin /></a>
+            <a href="mailto:30tanishasharma@gmail.com"><Mail /></a>
+          </div>
+        </motion.div>
+        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&auto=format" alt="profile" className="rounded-2xl shadow-lg" />
+        </motion.div>
+      </section>
+
+     
+      <section id="about" className="px-8 py-16 max-w-5xl mx-auto">
+        <h2 className="text-3xl font-bold mb-4">About Me</h2>
+        <p className="text-slate-400 leading-relaxed">I am a BCA student at Kurukshetra University with a strong interest in front-end web development and AI tools. I enjoy working with HTML, CSS, Java, and Canva, and I am exploring how AI can transform user experiences and creative projects.</p>
+      </section>
+
+      
+      <section id="skills" className="px-8 py-16 max-w-6xl mx-auto">
+        <h2 className="text-3xl font-bold mb-8">Skills</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            { name: "HTML & CSS", level: "Advanced" },
+            { name: "Java", level: "Intermediate" },
+            { name: "Canva & Design", level: "Intermediate" },
+            { name: "AI Tools", level: "Beginner" },
+          ].map((skill, i) => (
+            <Card key={i} className="bg-slate-800/50 border-slate-700">
+              <CardContent className="p-4">
+                <h3 className="font-semibold">{skill.name}</h3>
+                <p className="text-slate-400 text-sm">{skill.level}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      
+      <section id="projects" className="px-8 py-16 max-w-6xl mx-auto">
+        <h2 className="text-3xl font-bold mb-8">Projects</h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          <Card className="bg-slate-800/50 border-slate-700">
+            <CardContent className="p-4">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600&auto=format" alt="project" className="rounded-lg mb-4" />
+              <h3 className="font-semibold">Fashion Store</h3>
+              <p className="text-slate-400 text-sm">An internship project: a responsive fashion e‑commerce UI with filters and animations built using HTML, CSS, and JavaScript.</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-slate-800/50 border-slate-700">
+            <CardContent className="p-4">
+              <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=600&auto=format" alt="portfolio" className="rounded-lg mb-4" />
+              <h3 className="font-semibold">Digital Portfolio</h3>
+              <p className="text-slate-400 text-sm">This portfolio itself: built with React, Tailwind, and animations using Framer Motion to showcase skills, projects, and contact info.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      
+      <section id="contact" className="px-8 py-16 max-w-3xl mx-auto">
+        <h2 className="text-3xl font-bold mb-6">Contact Me</h2>
+        <form className="grid gap-4">
+          <input type="text" placeholder="Your Name" className="p-3 rounded-lg bg-slate-800 border border-slate-700" />
+          <input type="email" placeholder="Your Email" className="p-3 rounded-lg bg-slate-800 border border-slate-700" />
+          <textarea placeholder="Your Message" className="p-3 rounded-lg bg-slate-800 border border-slate-700 min-h-[120px]"></textarea>
+          <Button type="submit">Send Message</Button>
+        </form>
+      </section>
+
+      
+      <footer className="text-center text-slate-500 py-6 border-t border-slate-800">
+        © {new Date().getFullYear()} Tanisha Sharma — Built with React & ❤️
+      </footer>
+    </div>
+  );
+}
